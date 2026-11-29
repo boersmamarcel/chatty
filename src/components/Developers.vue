@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { SquareTerminal, GitBranch, Code2 } from "lucide-vue-next";
 import { links } from "@/data/product";
+import LoopVideo from "./LoopVideo.vue";
 
-const base = import.meta.env.BASE_URL;
 
 const items = [
   {
@@ -67,8 +67,10 @@ const snippet = [
           <pre class="overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-5 text-sm leading-relaxed"><code><template v-for="(l, n) in snippet" :key="n"><span :class="l.startsWith('#') ? 'text-white/40' : 'text-white'">{{ l }}</span>
 </template></code></pre>
           <figure>
-            <img :src="`${base}media/pr_status_bar.gif`" alt="Pull request status bar above the composer" class="w-full rounded-2xl border border-white/10" loading="lazy" />
-            <figcaption class="mt-2 text-xs text-white/50">Your branch's pull request and CI checks, above the message box.</figcaption>
+            <div class="overflow-hidden rounded-2xl border border-white/10">
+              <LoopVideo name="developers-why-did-that-fail" alt="Tests fail in a terminal shared with the agent; asked why, it reads the 29 lines, names the cause, fixes it, and all 4 tests pass" />
+            </div>
+            <figcaption class="mt-2 text-xs text-white/50">Recording of the desktop app: share a terminal, ask “why did that fail?”, and the agent reads it, fixes it and runs the tests. Sped-up parts are labelled.</figcaption>
           </figure>
         </div>
       </div>
