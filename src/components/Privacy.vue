@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { UserX, HardDrive, Cpu, Box, KeyRound, Code2 } from "lucide-vue-next";
 import { links } from "@/data/product";
+import LoopVideo from "./LoopVideo.vue";
 
 const items = [
   { icon: UserX, title: "No account, no tracking", text: "There's nothing to sign up for, and the app sends us nothing. No telemetry." },
@@ -15,13 +16,21 @@ const items = [
 <template>
   <section id="privacy" class="bg-ink py-20 text-white md:py-28">
     <div class="container">
-      <div class="max-w-3xl">
-        <p class="text-sm font-semibold uppercase tracking-wider text-sky">Privacy</p>
-        <h2 class="mt-2 text-3xl font-bold leading-tight md:text-5xl">Your files stay on your computer.</h2>
-        <p class="mt-4 text-lg leading-relaxed text-white/70">
-          Chatty is an app on your computer, not a website. It works on your files where they are,
-          and nothing goes to us.
-        </p>
+      <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-wider text-sky">Privacy</p>
+          <h2 class="mt-2 text-3xl font-bold leading-tight md:text-5xl">Your files stay on your computer.</h2>
+          <p class="mt-4 text-lg leading-relaxed text-white/70">
+            Chatty is an app on your computer, not a website. It works on your files where they are,
+            and nothing goes to us.
+          </p>
+        </div>
+        <figure>
+          <div class="overflow-hidden rounded-2xl border border-white/10">
+            <LoopVideo name="privacy-local-model" alt="Client interview notes and a survey analysed with a local model picked from the model menu: six themes with quotes, a report and a first-draft deck, and no cost" />
+          </div>
+          <figcaption class="mt-2 text-xs text-white/50">Recording of the desktop app with a local model (Qwen3 14B in Ollama), on a fictional client's sample files. Sped-up parts are labelled.</figcaption>
+        </figure>
       </div>
 
       <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
