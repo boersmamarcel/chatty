@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import LoopVideo from "./LoopVideo.vue";
 import SectionHeading from "./SectionHeading.vue";
 import { links } from "@/data/product";
 
-const base = import.meta.env.BASE_URL;
 
 // Storyline S25 (strategy/storylines/): one question, a small team, you watching.
 // The screenshot is a real-model capture of the desktop app, from the chatty2
@@ -54,22 +54,12 @@ const devSteps = ["story", "plan", "build", "tests", "review", "merge"];
             <span class="size-3 rounded-full bg-sun/80"></span>
             <span class="size-3 rounded-full bg-leaf/80"></span>
           </div>
-          <!-- On phones the screenshot keeps a legible size and scrolls sideways. -->
-          <div class="overflow-x-auto">
-            <img
-              :src="`${base}media/teams/live-tree.webp`"
-              alt="A live team tree: data-lead is running, two workers are done and a third is writing a file"
-              width="1188"
-              height="178"
-              class="w-[820px] max-w-none md:w-full"
-              loading="lazy"
-            />
-          </div>
+          <LoopVideo name="teams-team-finds-out-why" alt="A lead agent brings in analysts and a reviewer to find out why revenue fell; every agent's model and spend are visible, and a file is written only after an approval" />
         </div>
         <figcaption class="mt-3 text-center text-xs text-muted-foreground">
-          Screenshot of the Chatty desktop app, working on “Revenue in orders.csv fell in August.
-          Find out why.” Set it to ask first, and any agent's command or file change waits for
-          your OK.
+          Recording of the Chatty desktop app, working on “Revenue in orders.csv fell in August.
+          Find out why.” on sample data. Set it to ask first, and any agent's command or file change
+          waits for your OK. Sped-up parts are labelled.
         </figcaption>
       </figure>
 
