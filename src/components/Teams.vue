@@ -47,7 +47,7 @@ const devSteps = ["story", "plan", "build", "tests", "review", "merge"];
         watch it work it out with an analyst and a reviewer.
       </SectionHeading>
 
-      <figure class="mt-12">
+      <figure class="mx-auto mt-12 max-w-4xl">
         <div class="overflow-hidden rounded-2xl border bg-card shadow-2xl shadow-primary/10">
           <div class="flex items-center gap-1.5 border-b bg-muted/60 px-4 py-2.5">
             <span class="size-3 rounded-full bg-destructive/80"></span>
