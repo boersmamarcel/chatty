@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-vue-next";
+import FilmButton from "./FilmButton.vue";
 import TaskCard from "./TaskCard.vue";
 import { links, platforms } from "@/data/product";
 import confetti from "canvas-confetti";
@@ -55,6 +56,10 @@ const promises = [
               Set up in 5 minutes <ArrowRight class="ml-2 size-5" />
             </a>
           </Button>
+        </div>
+
+        <div class="mt-5">
+          <FilmButton />
         </div>
 
         <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
