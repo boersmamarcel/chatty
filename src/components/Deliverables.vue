@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import SectionHeading from "./SectionHeading.vue";
+import LoopVideo from "./LoopVideo.vue";
 
 const base = import.meta.env.BASE_URL;
 
-const tabs = [
+const tabs: { key: string; label: string; text: string; gif?: string; loop?: string }[] = [
+  { key: "deck", label: "Report and deck", loop: "deliverables-spreadsheets-to-deck", text: "Three spreadsheet exports in; a table, a chart, a two-page board PDF and a 4-slide deck out." },
   { key: "pdf", label: "PDF report", gif: "artifact_pdf.gif", text: "Typeset documents, paged right beside the chat." },
   { key: "chart", label: "Chart", gif: "artifact_chart.gif", text: "Bar, line, pie, area and more. Copy as an image." },
   { key: "table", label: "Data table", gif: "artifact_table.gif", text: "Results from your spreadsheets, with the query one tab away." },
@@ -55,10 +57,11 @@ const formats = [
         </div>
         <figure class="mt-4">
           <div class="overflow-hidden rounded-2xl border bg-card shadow-xl shadow-primary/5">
-            <img :key="active.key" :src="`${base}media/${active.gif}`" :alt="active.text" class="w-full" loading="lazy" />
+            <LoopVideo v-if="active.loop" :key="active.key" :name="active.loop" :alt="active.text" />
+            <img v-else :key="active.key" :src="`${base}media/${active.gif}`" :alt="active.text" class="w-full" loading="lazy" />
           </div>
           <figcaption class="mt-3 text-sm text-muted-foreground">
-            {{ active.text }} <span class="text-xs">(Recording of the desktop app.)</span>
+            {{ active.text }} <span class="text-xs">(Recording of the desktop app{{ active.loop ? ", on sample data; sped-up parts are labelled" : "" }}.)</span>
           </figcaption>
         </figure>
       </div>

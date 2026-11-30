@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Eye, Hand, BadgeCheck } from "lucide-vue-next";
 import SectionHeading from "./SectionHeading.vue";
+import LoopVideo from "./LoopVideo.vue";
 
-const base = import.meta.env.BASE_URL;
 
 const pillars = [
   {
@@ -88,10 +88,10 @@ const modes = [
               <span class="size-3 rounded-full bg-sun/80"></span>
               <span class="size-3 rounded-full bg-leaf/80"></span>
             </div>
-            <img :src="`${base}media/hero.gif`" alt="Chatty working through a task" class="w-full" loading="lazy" />
+            <LoopVideo name="watchit-tidy-my-folder" alt="Chatty tidies a messy folder of 24 files: it asks before it reads, shows a plan, a denied step is redone, and the files end up in 6 folders with nothing deleted" />
           </div>
           <figcaption class="mt-3 text-center text-xs text-muted-foreground">
-            Recording of the Chatty desktop app.
+            Recording of the Chatty desktop app, set to ask first, on a sample folder. Sped-up parts are labelled.
           </figcaption>
         </figure>
       </div>
